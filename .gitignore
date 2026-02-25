@@ -1,0 +1,12 @@
+_bmad/
+_bmad-output/
+.agents/
+.cursor/
+node_modules/
+frontend/node_modules/
+backend/node_modules/
+frontend/dist/
+frontend/coverage/
+backend/coverage/
+test-results/
+playwright-report/

@@ -1,0 +1,17 @@
+FROM node:24-alpine AS build
+WORKDIR /app
+COPY package.json package-lock.json ./
+COPY frontend/package.json frontend/package.json
+RUN npm install --workspace frontend
+COPY frontend ./frontend
+RUN npm --workspace frontend run build
+
+FROM node:24-alpine AS runtime
+WORKDIR /app
+COPY --from=build /app/frontend/dist ./dist
+RUN npm install -g serve
+RUN addgroup -S appgroup && adduser -S appuser -G appgroup
+USER appuser
+EXPOSE 4173
+HEALTHCHECK --interval=10s --timeout=3s --retries=5 CMD wget -qO- http://localhost:4173 || exit 1
+CMD ["serve", "-s", "dist", "-l", "4173"]
