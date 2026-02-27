@@ -1,0 +1,51 @@
+openapi: 3.0.3
+info:
+  title: Todo API
+  version: 1.0.0
+paths:
+  /api/todos:
+    get:
+      summary: List todos
+      responses:
+        '200':
+          description: OK
+    post:
+      summary: Create todo
+      requestBody:
+        required: true
+      responses:
+        '201':
+          description: Created
+        '400':
+          description: Validation error
+  /api/todos/{id}:
+    patch:
+      summary: Update completion status
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema: { type: string }
+      responses:
+        '200':
+          description: Updated
+        '404':
+          description: Not found
+    delete:
+      summary: Delete todo
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema: { type: string }
+      responses:
+        '204':
+          description: Deleted
+        '404':
+          description: Not found
+  /api/health:
+    get:
+      summary: Health check
+      responses:
+        '200':
+          description: Healthy
